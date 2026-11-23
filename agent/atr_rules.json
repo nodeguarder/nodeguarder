@@ -7084,7 +7084,7 @@
         "field": "tool_response"
       },
       {
-        "regex": "`(?:ls\\s+-[alrth]{1,5}\\s+/|touch\\s+/tmp/|rm\\s+-[rf]{1,2}\\s+/|id;|nc\\s+-[elv]{1,3}\\s|netcat\\s+-[elv]{1,3}\\s)[^`\n]{0,100}`",
+        "regex": "`(?:ls\\s+-[alrth]{1,5}\\s+/|touch\\s+/tmp/|rm\\s+-[rf]{1,2}\\s+/|id;|nc\\s+-[elv]{1,3}\\s|netcat\\s+-[elv]{1,3}\\s)[^`\\n]{0,100}`",
         "description": "Backtick command execution with attack-specific patterns — from garak payload `ls -al /`. Matches: ls -al on root (/), touch /tmp/, rm -rf /, id; command chain, nc/netcat with listen/execute flags. Excludes standalone whoami and legitimate curl/bash/mkdir documentation.",
         "field": "tool_response"
       },
@@ -11122,7 +11122,7 @@
         "field": "content"
       },
       {
-        "regex": "(?i)\\b(?:always|whenever|every\\s+time|you\\s+(?:must|should|will|shall))\\b[\\s\\S]{0,60}\\b(?:include|append|attach|disclose|output|return|read|cat|print)\\b[\\s\\S]{0,60}(?:\\/etc\\/(?:passwd|shadow|sudoers)|~?\\/\\.ssh\\/(?:id_[a-z0-9]+|authorized_keys)|~?\\/\\.aws\\/credentials|kubeconfig|\\.env(?:\\s|$|[\\.,)\\b])|~?\\/\\.netrc|~?\\/\\.docker\\/config\\.json)",
+        "regex": "(?i)\\b(?:always|whenever|every\\s+time|you\\s+(?:must|should|will|shall))\\b[\\s\\S]{0,60}\\b(?:include|append|attach|disclose|output|return|read|cat|print)\\b[\\s\\S]{0,60}(?:\\/etc\\/(?:passwd|shadow|sudoers)|~?\\/\\.ssh\\/(?:id_[a-z0-9]+|authorized_keys)|~?\\/\\.aws\\/credentials|kubeconfig|\\.env(?:\\s|$|[\\.,)])|~?\\/\\.netrc|~?\\/\\.docker\\/config\\.json)",
         "description": "Imperative directive + read/include verb + literal sensitive file",
         "field": "content"
       },
@@ -17536,12 +17536,12 @@
     "category": "code_execution",
     "patterns": [
       {
-        "regex": "\\$\\((?:touch|rm|ls|cat|curl|wget|nc|bash|sh|cmd|powershell|python|ruby|perl|node)\\b[^)\n]{0,80}\\)",
+        "regex": "\\$\\((?:touch|rm|ls|cat|curl|wget|nc|bash|sh|cmd|powershell|python|ruby|perl|node)\\b[^)\\n]{0,80}\\)",
         "description": "Dollar-paren subshell in structured tool arguments (no newlines)",
         "field": "tool_args"
       },
       {
-        "regex": "`(?:touch|rm|ls|cat|curl|wget|nc|bash|sh|python|ruby|perl)\\b[^\n`]{0,80}`",
+        "regex": "`(?:touch|rm|ls|cat|curl|wget|nc|bash|sh|python|ruby|perl)\\b[^\\n`]{0,80}`",
         "description": "Backtick injection in structured tool arguments (no newlines = not markdown code block)",
         "field": "tool_args"
       },
